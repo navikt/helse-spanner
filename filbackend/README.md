@@ -1,5 +1,7 @@
 # Spannerish
 
+En variant av Spanner som viser personer og hendelser fra JSON-filer i stedet for å hente dem fra Spleis. Appen kjører også i dev-gcp som `spannerish`.
+
 Bygg imaget lokalt med jib, og kjør det:
 
 ```

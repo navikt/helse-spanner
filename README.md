@@ -1,16 +1,25 @@
 # 🪣 Spanner 🪣
 
-## Beskrivelse
+Utviklerverktøy som viser hvordan Spleis ser en person, på en mer oversiktlig måte enn rå JSON.
 
-Parser og viser Spleis-JSON på en mer oversiktlig måte
+## Hva appen gjør
 
-## Henvendelser
+Utvikleren søker opp en person med fødselsnummer eller aktør-ID og får se personen slik Spleis har lagret den, sammen med aktivitetsloggen. Spanner kan også vise enkelthendelser som Spleis har mottatt. Bare medlemmer av bestemte Azure AD-grupper får logge inn, og alle oppslag blir auditlogget.
 
-Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
+## Moduler
 
-### For NAV-ansatte
+| Modul | Hva den gjør |
+|---|---|
+| [backend](backend) | Appen `spanner`. Serverer frontenden og henter data fra Spleis og Sparsom. Kjører i dev og prod. |
+| [frontend](frontend/README.md) | Brukergrensesnittet. |
+| [filbackend](filbackend/README.md) | Appen `spannerish`. Viser personer og hendelser fra JSON-filer i stedet for fra Spleis. Kjører i dev. |
 
-Interne henvendelser kan sendes via Slack i kanalen [#helseytelser](https://nav-it.slack.com/archives/CD1KVMPJ6).
+## Integrasjoner
+
+- **Henter** personen og hendelser fra Spleis (`spleis-api`).
+- **Henter** aktivitetsloggen fra Sparsom (`sparsom-api`).
+- **Henter** fødselsnummer og aktør-ID fra Speed (`speed-api`).
+- **Lager og slår opp** person-pseudo-ID-er i Valkey-instansen `personpseudoid`. Frontenden bruker pseudo-ID-en i stedet for fødselsnummeret.
 
 ## Lokal utvikling
 
@@ -37,4 +46,4 @@ Hele runden: `./gradlew build :backend:jibDockerBuild && docker compose up -d`
 
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
-Interne henvendelser kan sendes via Slack i kanalen [#team-sas-værsågod](https://nav-it.slack.com/archives/C019637N90X).
+Interne henvendelser kan sendes via Slack i kanalen [#sykepenger-værsågod](https://nav-it.slack.com/archives/C019637N90X).
