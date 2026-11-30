@@ -6,7 +6,7 @@ logback-syslog4j = "1.0.0"
 logstash-logback-encoder = "9.0"
 mock-oauth2-server = "7.0.1"
 mockk = "1.14.12"
-sykepengerGradlePlugins = "20261029.1945"
+sykepengerGradlePlugins = "20261129.0010"
 tbd-libs = "20261125.1015"
 
 [libraries]
