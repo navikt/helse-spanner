@@ -3,7 +3,7 @@ import {Button, InternalHeader, Spacer} from "@navikt/ds-react";
 import styles from './Header.module.css'
 import {useQuery} from "@tanstack/react-query";
 import {Link} from "react-router-dom";
-import {SunIcon} from "@navikt/aksel-icons";
+import {MoonIcon, SunIcon} from "@navikt/aksel-icons";
 import {useAtom} from "jotai";
 import {themeAtom} from "../../state/state";
 import {GodPåske} from './påskebilder/GodPåske'
@@ -44,7 +44,7 @@ export const Header = ({ children }: PropsWithChildren) => {
                     theme === 'dark' ? (
                         <SunIcon title="Bytt til lyst tema" />
                     ) : (
-                        <img rel="icon" src="/darkmode.png" title={'Bytt til mørkt tema'} alt={""}/>
+                        <MoonIcon title="Bytt til mørkt tema" />
                     )
                 }
                 onClick={toggleTheme}
